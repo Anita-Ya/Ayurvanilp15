@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>बधाई हो! आपका ऑर्डर प्राप्त हुआ | AyurVani</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/product.avif">
+
+  <!-- Google Fonts: Mukta & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6.5.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+/* ===================================================
+   AyurVani Thank You Page Stylesheet
+   Mobile-First (Max-Width: 450px)
+   =================================================== */
+
+:root {
+  --color-bg-warm: #FAF7F2;
+  --color-card-bg: #FFFFFF;
+  --color-dark-heading: #2D1D13;
+  --color-dark-bar: #1C130D;
+  --color-text-sub: #4A3525;
+  --color-border: #EFE6D9;
+  --color-accent-gold: #F5A623;
+  --color-green-success: #16A34A;
+  --color-green-bg: #F0FDF4;
+  --color-green-border: #86EFAC;
+  --radius-card: 20px;
+  --radius-pill: 9999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Mukta', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg-warm);
+  color: var(--color-dark-heading);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.thankyou-layout {
+  width: 100%;
+  max-width: 450px;
+  min-height: 100vh;
+  background-color: var(--color-bg-warm);
+  padding: 18px 16px 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Back Navigation */
+.top-nav-bar {
+  margin-bottom: 14px;
+}
+
+.back-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-sub);
+  font-size: 15.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.back-link-btn:hover {
+  color: #1C130D;
+  transform: translateX(-3px);
+}
+
+.back-link-btn i {
+  font-size: 14px;
+}
+
+/* Main Content Area */
+.thankyou-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Success Check Circle */
+.success-icon-wrap {
+  margin: 8px 0 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.success-circle {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: #EAF7ED;
+  border: 3px solid #86EFAC;
+  color: var(--color-green-success);
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(22, 163, 74, 0.18);
+  animation: popScale 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popScale {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Headings */
+.congrats-heading {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--color-dark-heading);
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.order-received-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-dark-heading);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.order-contact-subtext {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-text-sub);
+  line-height: 1.45;
+  margin-bottom: 20px;
+  padding: 0 4px;
+}
+
+/* Flow Card (Product -> Delivery) */
+.flow-preview-card {
+  background: var(--color-card-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 4px 16px rgba(45, 29, 19, 0.04);
+  margin-bottom: 12px;
+}
+
+.flow-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.flow-thumb {
+  width: 82px;
+  height: 82px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-box {
+  background: #FFFFFF;
+  border: 1.5px solid #F0E6D8;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.product-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.delivery-box {
+  background: var(--color-green-bg);
+  border: 1.5px solid var(--color-green-border);
+  box-shadow: 0 2px 10px rgba(22, 163, 74, 0.1);
+}
+
+.delivery-icon {
+  font-size: 34px;
+  color: var(--color-green-success);
+}
+
+.flow-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-dark-heading);
+}
+
+.flow-arrow-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-arrow-icon {
+  font-size: 20px;
+  color: #D97706;
+}
+
+/* Order Status Dark Bar */
+.order-status-dark-bar {
+  background: var(--color-dark-bar);
+  border-radius: 16px;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(28, 19, 13, 0.2);
+}
+
+.status-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-col.left {
+  text-align: left;
+}
+
+.status-col.right {
+  text-align: right;
+}
+
+.status-main-txt {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.status-sub-badge {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-accent-gold);
+  margin-top: 3px;
+}
+
+/* Important Warning Box */
+.important-notice-box {
+  background: #FDF8ED;
+  border: 1.5px solid #FDE68A;
+  border-left: 5px solid #D97706;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.notice-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.warning-symbol {
+  font-size: 16px;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.notice-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #78350F;
+}
+
+.notice-text strong {
+  font-weight: 800;
+}
+
+/* What Happens Next Section */
+.next-steps-card {
+  background: var(--color-card-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px 18px 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 16px rgba(45, 29, 19, 0.04);
+  text-align: left;
+}
+
+.next-steps-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--color-dark-heading);
+  margin-bottom: 16px;
+}
+
+.steps-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.steps-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.check-mark {
+  color: var(--color-green-success);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.step-txt {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-dark-heading);
+  line-height: 1.45;
+}
+
+.step-txt strong {
+  font-weight: 800;
+}
+
+/* Team Contact Confirmation Strip */
+.team-contact-strip {
+  background: var(--color-card-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  text-align: center;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.team-contact-strip p {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-dark-heading);
+  margin: 0;
+}
+
+/* Footer Copyright */
+.thankyou-footer {
+  text-align: center;
+  padding-bottom: 12px;
+}
+
+.thankyou-footer p {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8C7A6B;
+}
+
+  </style>
+</head>
+<body>
+  
+  <div class="thankyou-layout">
+    
+    <!-- Top Back Link -->
+    <div class="top-nav-bar">
+      <a href="index.html" class="back-link-btn">
+        <i class="fa-solid fa-arrow-left"></i> <span>वापस जाएँ</span>
+      </a>
+    </div>
+
+    <!-- Main Thank You Card Container -->
+    <main class="thankyou-content">
+      
+      <!-- Success Check Circle -->
+      <div class="success-icon-wrap">
+        <div class="success-circle">
+          <i class="fa-solid fa-check"></i>
+        </div>
+      </div>
+
+      <!-- Main Congratulatory Headings -->
+      <h1 class="congrats-heading">बधाई हो!</h1>
+      <h2 class="order-received-title">आपका ऑर्डर सफलतापूर्वक प्राप्त हो गया है</h2>
+      <p class="order-contact-subtext">हमारी टीम WhatsApp / कॉल के माध्यम से जल्द ही आपसे संपर्क करेगी।</p>
+
+      <!-- Step 1: Flow Card (Product -> Delivery) -->
+      <div class="flow-preview-card">
+        <div class="flow-item">
+          <div class="flow-thumb product-box">
+            <img src="images/product.avif" alt="AyurVani Product">
+          </div>
+          <span class="flow-label">Product</span>
+        </div>
+
+        <div class="flow-arrow-wrap">
+          <i class="fa-solid fa-arrow-right flow-arrow-icon"></i>
+        </div>
+
+        <div class="flow-item">
+          <div class="flow-thumb delivery-box">
+            <i class="fa-solid fa-truck-fast delivery-icon"></i>
+          </div>
+          <span class="flow-label">Delivery</span>
+        </div>
+      </div>
+
+      <!-- Step 2: Dark Status Bar -->
+      <div class="order-status-dark-bar">
+        <div class="status-col left">
+          <span class="status-main-txt">आपका ऑर्डर</span>
+          <span class="status-sub-badge">Order Placed</span>
+        </div>
+        <div class="status-col right">
+          <span class="status-main-txt">डिस्पैच</span>
+          <span class="status-sub-badge">In Dispatch</span>
+        </div>
+      </div>
+
+      <!-- Step 3: Important Warning Box -->
+      <div class="important-notice-box">
+        <div class="notice-inner">
+          <span class="warning-symbol">⚠️</span>
+          <p class="notice-text">
+            <strong>Important:</strong> अगर आपने गलत मोबाइल नंबर या एड्रेस डाला है, तो कृपया तुरंत रिप्लाई करके सही डिटेल्स भेजें।
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 4: What Happens Next? (आगे क्या होगा?) -->
+      <div class="next-steps-card">
+        <h3 class="next-steps-title">आगे क्या होगा?</h3>
+        
+        <ul class="steps-checklist">
+          <li>
+            <span class="check-mark">✓</span>
+            <span class="step-txt">24 घंटे के अंदर कॉल करके ऑर्डर confirm करेंगे</span>
+          </li>
+          <li>
+            <span class="check-mark">✓</span>
+            <span class="step-txt">आपके पते की पुष्टि करके डिलीवरी तय करेंगे</span>
+          </li>
+          <li>
+            <span class="check-mark">✓</span>
+            <span class="step-txt">3-5 दिनों में <strong>AyurVani</strong> आपके घर पहुँचेगा</span>
+          </li>
+          <li>
+            <span class="check-mark">✓</span>
+            <span class="step-txt"><strong>COD</strong> - डिलीवरी के समय पैसा दें</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Step 5: Team Contact Confirmation Strip -->
+      <div class="team-contact-strip">
+        <p>हमारी टीम डिलीवरी कन्फर्म करने के लिए आपसे संपर्क करेगी।</p>
+      </div>
+
+      <!-- Step 6: Footer Copyright -->
+      <footer class="thankyou-footer">
+        <p>AyurVani © All Rights Reserved</p>
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
